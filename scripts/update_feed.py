@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch Sky's latest Instagram home-tour reels and write feed.json + local thumbnails.
 Only thumbnails + permalinks are published. No video URLs are ever written."""
-import json, os, re, sys, urllib.request, urllib.parse, glob
+import json, os, re, sys, urllib.request, urllib.parse, glob, datetime
 
 TOKEN = os.environ.get("IG_TOKEN", "").strip()
 IG_USER_ID = os.environ.get("IG_USER_ID", "").strip()
@@ -59,7 +59,7 @@ def main():
         if old not in keep:
             os.remove(old)
     with open("feed.json", "w") as f:
-        json.dump({"posts": out}, f, ensure_ascii=False, indent=1)
+        json.dump({"generatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "posts": out}, f, ensure_ascii=False, indent=1)
     print(f"Wrote {len(out)} posts")
 
 if __name__ == "__main__":
